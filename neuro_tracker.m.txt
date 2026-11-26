@@ -1,0 +1,38 @@
+%% NEUROPSYCHOLOGICAL COGNITIVE TRACKER 
+clear; clc; close all;
+
+% 1. CREATE CLINICAL COHORT VECTORS (ONRAMP STYLE)
+% This models standard longitudinal cognitive screening scores for 5 patients
+baseline_scores = 26:30; 
+followup_scores = 18:22;
+
+% 2. AUTOMATED COHORT RISK CLASSIFICATION
+% Count how many scores drop below the standard impairment threshold (24)
+critical_baseline = sum(baseline_scores < 24);
+critical_followup = sum(followup_scores < 24);
+
+% Print the clinical findings directly to the Command Window
+fprintf('--- CLINICAL ANALYSIS SUMMARY ---\n');
+fprintf('Patients with critical impairment at baseline: %d\n', critical_baseline);
+fprintf('Patients with critical impairment at follow-up: %d\n', critical_followup);
+
+% 3. DATA VISUALIZATION (FIXED)
+figure;
+
+% Compute cohort score averages
+avg_start = mean(baseline_scores);
+avg_end = mean(followup_scores);
+
+% Correctly plot the connecting line and the markers together
+time_axis = [1, 2];
+avg_scores = [avg_start, avg_end];
+plot(time_axis, avg_scores, '-or', 'MarkerSize', 10, 'LineWidth', 2);
+
+title('Neuropsychological Decline: Average MMSE Progression');
+xlabel('Clinical Visit Timeline (1 = Baseline, 2 = Follow-up)');
+ylabel('Mini-Mental State Examination (MMSE) Score');
+xlim([0.5, 2.5]); % Adds breathing room to the left and right of the plot
+set(gca, 'XTick', 1:2); % Enforces clean integer steps on X-axis
+grid on;
+
+hold off;
