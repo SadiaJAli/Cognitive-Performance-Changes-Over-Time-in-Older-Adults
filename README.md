@@ -46,10 +46,12 @@ Patients with critical impairment at follow-up: 5
 ### Console Output<img width="549" height="655" alt="cognitive_decline_chart" src="https://github.com/user-attachments/assets/294d0642-7fbb-453d-aa01-1b9d3eb79b25" />
 
 ## Dataset Reference
-The included CSV dataset contains longitudinal clinical and MRI attributes across sequential visits (`Visit 1` through `Visit 5`):
-* **Demographics:** `Subject ID`, `M/F`, `Hand`, `Age`, `EDUC` (Years of Education), `SES` (Socioeconomic Status)
-* **Clinical Assessments:** `Group` (`Nondemented`, `Demented`, `Converted`), `Visit`, `MR Delay`, `MMSE`, `CDR` (Clinical Dementia Rating)
-* **Brain Morphometry:** `eTIV` (Estimated Total Intracranial Volume), `nWBV` (Normalized Whole-Brain Volume), `ASF` (Atlas Scaling Factor)
+The included OASIS-2 longitudinal clinical CSV dataset provides reference screening data across sequential clinic visits (`Visit 1` through `Visit 5`). Key variables relevant to this analysis include:
+* **`Subject ID` & `Visit`:** Unique patient identifier and sequential clinic visit number.
+* **`Group`:** Clinical diagnosis classification (`Nondemented`, `Demented`, or `Converted`).
+* **`MMSE` (Mini-Mental State Examination):** Cognitive screening score on a 0–30 scale, where scores below `24` indicate critical cognitive impairment.
+* **`Age` & `EDUC`:** Patient age at the time of the visit and years of formal education.
+
 
 ## License
 [MIT](https://choosealicense.com)
